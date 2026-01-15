@@ -44,6 +44,9 @@ public class MediaConfig{
     @Value("${media.http-port:0}")
     private Integer httpPort;
 
+    @Value("${media.flv-port:0}")
+    private Integer flvPort;
+
     @Value("${media.auto-config:true}")
     private boolean autoConfig = true;
 

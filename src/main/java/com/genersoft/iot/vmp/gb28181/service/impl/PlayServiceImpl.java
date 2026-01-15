@@ -693,6 +693,15 @@ public class PlayServiceImpl implements IPlayService {
         StreamInfo streamInfo = null;
         streamInfo = onPublishHandler(mediaServerItem, mediaInfo, device, channel);
         if (streamInfo != null) {
+            // 添加调试日志：记录生成的播放地址
+            if (streamInfo.getWs_flv() != null) {
+                log.info("[点播成功-播放地址] deviceId: {}, channelId: {}, ws_flv: {}", 
+                        device.getDeviceId(), channel.getDeviceId(), streamInfo.getWs_flv().getUrl());
+            } else {
+                log.warn("[点播成功-播放地址] deviceId: {}, channelId: {}, ws_flv 为 null, flvPort: {}, httpPort: {}", 
+                        device.getDeviceId(), channel.getDeviceId(), 
+                        mediaServerItem.getFlvPort(), mediaServerItem.getHttpPort());
+            }
             deviceChannelService.startPlay(channel.getId(), streamInfo.getStream());
             InviteInfo inviteInfo = inviteStreamService.getInviteInfoByDeviceAndChannel(InviteSessionType.PLAY, channel.getId());
             if (inviteInfo != null) {
@@ -1186,6 +1195,10 @@ public class PlayServiceImpl implements IPlayService {
 
 
     public StreamInfo onPublishHandler(MediaServer mediaServerItem, MediaInfo mediaInfo, Device device, DeviceChannel channel) {
+        // 添加调试日志：记录 MediaServer 配置
+        log.info("[生成播放地址-配置检查] mediaServerId: {}, streamIp: {}, flvPort: {}, httpPort: {}, wsFlvPort: {}", 
+                mediaServerItem.getId(), mediaServerItem.getStreamIp(), 
+                mediaServerItem.getFlvPort(), mediaServerItem.getHttpPort(), mediaServerItem.getWsFlvPort());
         StreamInfo streamInfo = mediaServerService.getStreamInfoByAppAndStream(mediaServerItem, "rtp", mediaInfo.getStream(), mediaInfo, null);
         streamInfo.setDeviceId(device.getDeviceId());
         streamInfo.setChannelId(channel.getId());

@@ -3,6 +3,7 @@ package com.genersoft.iot.vmp.media.zlm;
 import com.alibaba.fastjson2.JSON;
 import com.alibaba.fastjson2.JSONObject;
 import com.genersoft.iot.vmp.conf.DynamicTask;
+import com.genersoft.iot.vmp.conf.MediaConfig;
 import com.genersoft.iot.vmp.conf.UserSetting;
 import com.genersoft.iot.vmp.gb28181.event.EventPublisher;
 import com.genersoft.iot.vmp.media.bean.MediaServer;
@@ -51,6 +52,9 @@ public class ZLMMediaServerStatusManager {
 
     @Autowired
     private UserSetting userSetting;
+
+    @Autowired
+    private MediaConfig mediaConfig;
 
     @Value("${server.ssl.enabled:false}")
     private boolean sslEnabled;
@@ -227,6 +231,11 @@ public class ZLMMediaServerStatusManager {
         mediaServerItem.setRtpProxyPort(zlmServerConfig.getRtpProxyPort());
         mediaServerItem.setFlvSSLPort(zlmServerConfig.getHttpSSLport());
         mediaServerItem.setWsFlvSSLPort(zlmServerConfig.getHttpSSLport());
+        // 从配置中读取 flvPort，如果配置中有值则使用配置的值
+        if (mediaConfig != null && mediaConfig.getFlvPort() != null && mediaConfig.getFlvPort() > 0) {
+            mediaServerItem.setFlvPort(mediaConfig.getFlvPort());
+            log.info("[ZLM-初始化端口] 从配置读取 flvPort: {}", mediaConfig.getFlvPort());
+        }
         if (Objects.isNull(zlmServerConfig.getTranscodeSuffix())) {
             mediaServerItem.setTranscodeSuffix(null);
         }else {

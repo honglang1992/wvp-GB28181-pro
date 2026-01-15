@@ -662,20 +662,30 @@ public class ZLMMediaNodeServerService implements IMediaNodeServerService {
         streamInfoResult.setRtsp(addr, mediaServer.getRtspPort(),mediaServer.getRtspSSLPort(), app,  stream, callIdParam);
 
         String flvFile = String.format("%s/%s.live.flv%s", app, stream, callIdParam);
-        streamInfoResult.setFlv(addr, mediaServer.getHttpPort(),mediaServer.getHttpSSlPort(), flvFile);
-        streamInfoResult.setWsFlv(addr, mediaServer.getHttpPort(),mediaServer.getHttpSSlPort(), flvFile);
+        // 添加调试日志：记录端口配置信息
+        log.info("[生成播放地址] app: {}, stream: {}, addr: {}, flvPort: {}, httpPort: {}, httpSSlPort: {}", 
+                app, stream, addr, mediaServer.getFlvPort(), mediaServer.getHttpPort(), mediaServer.getHttpSSlPort());
+        streamInfoResult.setFlv(addr, mediaServer.getFlvPort(),mediaServer.getHttpSSlPort(), flvFile);
+        streamInfoResult.setWsFlv(addr, mediaServer.getFlvPort(),mediaServer.getHttpSSlPort(), flvFile);
+        // 添加调试日志：检查生成的播放地址
+        if (streamInfoResult.getWs_flv() != null) {
+            log.info("[生成播放地址] ws_flv 成功: {}", streamInfoResult.getWs_flv().getUrl());
+        } else {
+            log.warn("[生成播放地址] ws_flv 为 null，flvPort: {}, httpPort: {}, addr: {}, flvFile: {}", 
+                    mediaServer.getFlvPort(), mediaServer.getHttpPort(), addr, flvFile);
+        }
 
         String mp4File = String.format("%s/%s.live.mp4%s", app, stream, callIdParam);
-        streamInfoResult.setFmp4(addr, mediaServer.getHttpPort(),mediaServer.getHttpSSlPort(), mp4File);
-        streamInfoResult.setWsMp4(addr, mediaServer.getHttpPort(),mediaServer.getHttpSSlPort(), mp4File);
+        streamInfoResult.setFmp4(addr, mediaServer.getFlvPort(),mediaServer.getHttpSSlPort(), mp4File);
+        streamInfoResult.setWsMp4(addr, mediaServer.getFlvPort(),mediaServer.getHttpSSlPort(), mp4File);
 
-        streamInfoResult.setHls(addr, mediaServer.getHttpPort(), mediaServer.getHttpSSlPort(), app,  stream, callIdParam);
-        streamInfoResult.setWsHls(addr, mediaServer.getHttpPort(), mediaServer.getHttpSSlPort(), app,  stream, callIdParam);
+        streamInfoResult.setHls(addr, mediaServer.getFlvPort(), mediaServer.getHttpSSlPort(), app,  stream, callIdParam);
+        streamInfoResult.setWsHls(addr, mediaServer.getFlvPort(), mediaServer.getHttpSSlPort(), app,  stream, callIdParam);
 
-        streamInfoResult.setTs(addr, mediaServer.getHttpPort(), mediaServer.getHttpSSlPort(), app,  stream, callIdParam);
-        streamInfoResult.setWsTs(addr, mediaServer.getHttpPort(), mediaServer.getHttpSSlPort(), app,  stream, callIdParam);
+        streamInfoResult.setTs(addr, mediaServer.getFlvPort(), mediaServer.getHttpSSlPort(), app,  stream, callIdParam);
+        streamInfoResult.setWsTs(addr, mediaServer.getFlvPort(), mediaServer.getHttpSSlPort(), app,  stream, callIdParam);
 
-        streamInfoResult.setRtc(addr, mediaServer.getHttpPort(), mediaServer.getHttpSSlPort(), app,  stream, callIdParam, isPlay);
+        streamInfoResult.setRtc(addr, mediaServer.getFlvPort(), mediaServer.getHttpSSlPort(), app,  stream, callIdParam, isPlay);
 
         streamInfoResult.setMediaInfo(mediaInfo);
 
