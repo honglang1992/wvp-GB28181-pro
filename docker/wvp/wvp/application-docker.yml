@@ -118,6 +118,7 @@ media:
   record-day: 7
   record-assist-port: 0
 user-settings:
+    login-timeout: 10080
     auto-apply-play: true
     play-timeout: 30000
     wait-track: false

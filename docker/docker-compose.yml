@@ -67,8 +67,9 @@ services:
       - "${MediaRtsp:-5540}:${MediaRtsp:-5540}/tcp"     # [收流]RTSP  
       - "${MediaRtsp:-5540}:${MediaRtsp:-5540}/udp"     # [收流]RTSP  
      #- "45540:45540/tcp"   # [收流]RTSPS 无效
-      - "${MediaRtp:-10000}:${MediaRtp:-10000}/tcp"   # [收流]RTP   
-      - "${MediaRtp:-10000}:${MediaRtp:-10000}/udp"   # [收流]RTP   
+      # [收流]RTP(TCP/UDP) 端口范围：需覆盖设备可能使用的 port 与 port+1（如 10003/10004）
+      - "10000-10100:10000-10100/tcp"
+      - "10000-10100:10000-10100/udp"
     volumes:
       - ./volumes/video:/opt/media/bin/www/record/
       - ./logs/media:/opt/media/log/
